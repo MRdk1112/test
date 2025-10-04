@@ -1,0 +1,77 @@
+body {
+  font-family: sans-serif;
+  background-color: blueviolet;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #aaa;
+}
+
+h1 {
+  text-align: center;
+}
+
+.form-section,
+.invoice-section {
+  margin-bottom: 24px;
+}
+
+input,
+button {
+  padding: 7px;
+  margin: 4px;
+  border-radius: 3px;
+  border: 1px solid #ddd;
+}
+
+input[type=number] {
+  width: 75px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th,
+td {
+  padding: 8px;
+  border: 1px solid #eee;
+  text-align: center;
+}
+
+th {
+  background: #f8faff;
+}
+
+.actions {
+  margin-top: 10px;
+}
+
+
+@media (max-width:700px) {
+  .container {
+    padding: 8px;
+  }
+  th, td {
+    font-size: 14px;
+  }
+}
+
+
+@media print {
+  .form-section, .actions, button {
+    display: none;
+  }
+  .container {
+    box-shadow: none;
+  }
+}

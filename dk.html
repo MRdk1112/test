@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1><center>income tex</center></h1>
+    <form action="inndex.php" method="post">
+        <label for="income">Enter your income:</label>
+        <input type="text" id="name" name="name" required>
+        <input type="number" id="income" name="income" required>
+        <input type="submit" value="Calculate Tax">
+        <input type="reset" value="Reset" onclick="resetForm()">
+        <input type="button" value="Back" onclick="window.location.href='index.html'">
+        <input type="button" value="Edit" onclick="editForm()">
+    </form>
+        <style>
+             body {
+        font-family: Arial, sans-serif;
+        margin: 200px;
+        padding: 400px;
+        background-color: #f4f4f4;
+        background-image: url("https://giffiles.alphacoders.com/222/222774.gif");
+        background-repeat: no-repeat;
+    }
+            h1 {
+                color: #333;
+            }
+            form {
+                background: #fff;
+                padding: 20px;
+                border-radius: 5px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            }
+            label {
+                display: block;
+                margin-bottom: 10px;
+                font-weight: bold;
+            }
+            input[type="number"] {
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+            }
+            input[type="submit"] {
+                background-color: #28a745;
+                color: white;
+                padding: 10px 15px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            input[type="submit"]:hover {
+                background-color: #218838;
+            }
+        </style>
+
+        <script>
+            let form = document.querySelector('form');
+            form.addEventListener('submit', function(event) {   
+                event.preventDefault();
+                let income = parseFloat(document.getElementById('income').value);
+                let tax;
+                if (income <= 250000) {
+                    tax = 0;
+                } else if (income <= 500000) {
+                    tax = (income - 250000) * 0.05;
+                } else if (income <= 750000) {
+                    tax = 12500 + (income - 500000) * 0.10;
+                } else if (income <= 1000000) {
+                    tax = 37500 + (income - 750000) * 0.15;
+                } else if (income <= 1250000) {
+                    tax = 75000 + (income - 1000000) * 0.20;
+                } else if (income <= 1500000) {
+                    tax = 125000 + (income - 1250000) * 0.25;
+                } else {
+                    tax = 187500 + (income - 1500000) * 0.30;
+                }
+                alert('Your income tax is: ' + tax.toFixed(2));
+            });
+
+            form.addEventListener('reset', function() {
+                document.getElementById('income').value = '';
+            });
+
+            function resetForm() {
+                document.getElementById('income').value = '';
+            }
+
+            form.addEventListener('edit', function() {
+                document.getElementById('income').value = '';
+            });
+
+            function editForm() {
+                document.getElementById('income').value = '';
+            }
+
+            
+        </script>
+</body>
+</html>
